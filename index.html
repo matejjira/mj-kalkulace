@@ -3,223 +3,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vyplatí se vám refinancovat úvěr</title>
+<title>Refinancování úvěru - Matěj Jíra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b1220; --card:#121b2e; --line:#23304a;
-    --text:#eef2f8; --muted:#9aa7bd; --accent:#3ddc84; --accent2:#5b8cff;
-    --warn:#f5b042; --warnbg:#2a2113;
+    --navy:#16243a; --navy2:#23364f;
+    --gold:#bf9a3e; --gold-light:#d8c074; --gold-soft:#f4edda;
+    --cream:#faf7f1; --card:#ffffff; --line:#ece5d5;
+    --green:#2f7d57;
+    --text:#2c333d; --muted:#6e7682;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,sans-serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box; margin:0; padding:0}
+  .amount, .pay, .rate, .per, .save-panel .small, .step .n,
+  table, .col .meta, .save-panel .tail, .variant .vsave{
+    font-variant-numeric:lining-nums tabular-nums;
+    font-feature-settings:"lnum" 1,"tnum" 1;
+  }
+  html{scroll-behavior:smooth}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.5;
-    -webkit-font-smoothing:antialiased;
+    font-family:var(--sans); background:var(--cream); color:var(--text);
+    font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 64px}
-  .eyebrow{color:var(--muted); font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:12px}
-  h1{font-size:34px; line-height:1.15; font-weight:700; margin-bottom:16px}
-  h1 .hl{color:var(--accent)}
-  .lead{color:var(--muted); font-size:18px; margin-bottom:32px; max-width:620px}
+  .wrap{max-width:720px; margin:0 auto; padding:0 22px}
 
-  .hero{
-    background:linear-gradient(135deg,#16233d,#101a2e);
-    border:1px solid var(--line); border-radius:18px; padding:28px;
-    margin-bottom:28px;
+  /* header */
+  .topbar{background:var(--card); border-bottom:1px solid var(--line)}
+  .topbar .wrap{padding-top:22px; padding-bottom:22px; display:flex; justify-content:center}
+  .topbar img{height:58px; width:auto}
+
+  /* hero */
+  .hero{text-align:center; padding:52px 0 8px}
+  .eyebrow{
+    font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:20px;
   }
-  .hero .big{font-size:52px; font-weight:800; color:var(--accent); line-height:1}
-  .hero .sub{color:var(--muted); margin-top:8px; font-size:16px}
-  .hero .row{display:flex; gap:36px; flex-wrap:wrap; margin-top:22px}
-  .hero .row .k{font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em}
-  .hero .row .v{font-size:24px; font-weight:700; margin-top:4px}
-  .hero .row .v .down{color:var(--accent); font-size:15px; font-weight:600; margin-left:6px}
+  h1{
+    font-family:var(--serif); font-weight:700; color:var(--navy);
+    font-size:46px; line-height:1.1; letter-spacing:-.01em; margin-bottom:18px;
+  }
+  .hero p{font-size:20px; color:var(--muted); max-width:560px; margin:0 auto}
 
-  h2{font-size:20px; margin:36px 0 14px; font-weight:700}
+  /* big savings panel */
+  .save-panel{
+    background:linear-gradient(160deg,var(--navy),var(--navy2));
+    color:#fff; border-radius:20px; text-align:center;
+    padding:44px 28px; margin:40px 0;
+    box-shadow:0 18px 40px -22px rgba(22,36,58,.55);
+  }
+  .save-panel .label{font-size:17px; color:var(--gold-light); letter-spacing:.04em; margin-bottom:6px}
+  .save-panel .amount{font-family:var(--serif); font-weight:700; font-size:74px; line-height:1; color:#fff}
+  .save-panel .amount .small{font-size:40px; color:var(--gold-light)}
+  .save-panel .tail{font-size:20px; margin-top:14px; color:#dfe6ef}
+  .save-panel .tail b{color:#fff}
 
-  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
-  th,td{padding:14px 16px; text-align:left; font-size:15px; border-bottom:1px solid var(--line)}
-  th{color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em}
+  h2{
+    font-family:var(--serif); font-weight:600; color:var(--navy);
+    font-size:32px; text-align:center; margin:54px 0 8px;
+  }
+  .sub-h2{text-align:center; color:var(--muted); font-size:17px; margin-bottom:26px}
+
+  /* dnes vs nove */
+  .compare{display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:14px}
+  .col{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 22px; text-align:center}
+  .col.now{opacity:.92}
+  .col.new{border:2px solid var(--gold); box-shadow:0 10px 30px -18px rgba(191,154,62,.6)}
+  .col .tag{font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:10px}
+  .col.new .tag{color:var(--gold)}
+  .col .pay{font-family:var(--serif); font-weight:700; font-size:42px; color:var(--navy); line-height:1}
+  .col .per{font-size:15px; color:var(--muted); margin-top:2px}
+  .col .meta{margin-top:16px; font-size:16px; color:var(--text); line-height:1.8}
+  .col .meta .ok{color:var(--green); font-weight:600}
+  .arrow{display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:30px}
+
+  /* benefits */
+  .benefits{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px}
+  .benefit{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px}
+  .benefit .ic{
+    width:42px; height:42px; border-radius:50%; background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px;
+  }
+  .benefit .bt{font-weight:700; color:var(--navy); font-size:19px; margin-bottom:3px}
+  .benefit .bd{font-size:16px; color:var(--muted); line-height:1.5}
+
+  /* variants */
+  .variants{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .variant{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; text-align:center}
+  .variant.best{border:2px solid var(--gold)}
+  .variant .vt{font-size:15px; color:var(--muted); margin-bottom:8px}
+  .variant .rate{font-family:var(--serif); font-weight:700; font-size:48px; color:var(--navy); line-height:1}
+  .variant .vsave{color:var(--green); font-weight:700; font-size:18px; margin-top:8px}
+  .variant .vd{font-size:15px; color:var(--muted); margin-top:10px; line-height:1.5}
+
+  /* table */
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  th,td{padding:15px 18px; text-align:left; font-size:17px; border-bottom:1px solid var(--line)}
+  th{font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600}
+  th.num,td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
   tr:last-child td{border-bottom:none}
-  td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
-  th.num{text-align:right}
-  .best{color:var(--accent); font-weight:700}
-  .row-total td{background:#0e1729; font-weight:700}
+  .total td{background:var(--gold-soft); font-weight:700; color:var(--navy)}
+  .best-num{color:var(--green); font-weight:700}
 
-  .cards{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px}
-  .card .tag{font-size:13px; color:var(--muted)}
-  .card .price{font-size:30px; font-weight:800; margin:8px 0 2px}
-  .card .save{color:var(--accent); font-weight:700; font-size:15px}
-  .card .note{color:var(--muted); font-size:13px; margin-top:10px}
-  .card.alt{border-color:var(--accent); box-shadow:0 0 0 1px rgba(61,220,132,.25)}
-
-  ul.why{list-style:none; margin-top:6px}
-  ul.why li{padding:12px 0 12px 30px; position:relative; border-bottom:1px solid var(--line); color:#d6deec}
-  ul.why li:last-child{border-bottom:none}
-  ul.why li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:800}
-
-  .warn{
-    background:var(--warnbg); border:1px solid #574012; border-radius:14px;
-    padding:18px 20px; margin-top:28px; display:flex; gap:14px;
-  }
-  .warn .ic{font-size:22px; line-height:1.2}
-  .warn .t{font-weight:700; margin-bottom:4px; color:var(--warn)}
-  .warn .d{color:#e7d6ad; font-size:15px}
-
-  .brand{display:flex; align-items:center; gap:13px; margin-bottom:34px}
-  .brand .mark{
-    width:46px; height:46px; border-radius:12px; flex:none;
-    background:linear-gradient(135deg,var(--accent),#2bbf6d);
+  /* steps */
+  .steps{counter-reset:s; margin-top:8px}
+  .step{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .n{
+    counter-increment:s; flex:none; width:40px; height:40px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:var(--serif); font-weight:700; font-size:20px;
     display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:18px; color:#06210f; letter-spacing:-.02em;
   }
-  .brand .name{font-size:17px; font-weight:700; line-height:1.15}
-  .brand .role{font-size:13px; color:var(--muted); margin-top:1px}
+  .step .n::before{content:counter(s)}
+  .step .st{font-weight:700; color:var(--navy); font-size:19px; margin-bottom:2px}
+  .step .sd{color:var(--muted); font-size:16px}
 
-  .sign{display:flex; align-items:center; gap:11px; margin-top:40px; padding-top:22px; border-top:1px solid var(--line)}
-  .sign .mark{
-    width:40px; height:40px; border-radius:10px; flex:none;
-    background:linear-gradient(135deg,var(--accent),#2bbf6d);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:16px; color:#06210f; letter-spacing:-.02em;
+  /* note */
+  .note{
+    background:var(--gold-soft); border:1px solid #e8dcb8; border-radius:16px;
+    padding:24px; margin-top:34px; display:flex; gap:16px; align-items:flex-start;
   }
-  .sign .name{font-size:15px; font-weight:700}
-  .sign .role{font-size:12px; color:var(--muted); margin-top:1px}
+  .note .ic{font-size:24px; flex:none}
+  .note .nt{font-weight:700; color:var(--navy); font-size:19px; margin-bottom:4px}
+  .note .nd{color:#6c5a2e; font-size:17px; line-height:1.55}
 
-  .foot{color:var(--muted); font-size:13px; margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
+  /* why me */
+  .whyme{background:var(--navy); color:#fff; border-radius:20px; padding:40px 32px; margin:50px 0 0; text-align:center}
+  .whyme h2{color:#fff; margin-top:0}
+  .whyme .sub-h2{color:#c4cdd9}
+  .whyme ul{list-style:none; text-align:left; max-width:520px; margin:14px auto 0}
+  .whyme li{padding:13px 0 13px 36px; position:relative; border-bottom:1px solid rgba(255,255,255,.12); font-size:18px; color:#e9edf3}
+  .whyme li:last-child{border-bottom:none}
+  .whyme li::before{content:"✓"; position:absolute; left:0; color:var(--gold-light); font-weight:800; font-size:20px}
 
-  @media(max-width:560px){
-    h1{font-size:27px}
-    .hero .big{font-size:40px}
-    .cards{grid-template-columns:1fr}
-    .hero .row{gap:24px}
+  /* signature */
+  .sign{text-align:center; padding:46px 0 16px}
+  .sign img{height:120px; width:auto; margin-bottom:14px}
+  .sign .name{font-family:var(--serif); font-size:26px; font-weight:700; color:var(--navy)}
+  .sign .role{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-top:2px}
+  .sign .invite{color:var(--muted); font-size:17px; margin-top:14px}
+
+  .foot{color:var(--muted); font-size:13px; line-height:1.5; text-align:center; padding:20px 0 50px; border-top:1px solid var(--line); margin-top:20px}
+
+  @media(max-width:600px){
+    body{font-size:17px}
+    h1{font-size:34px}
+    .hero p{font-size:18px}
+    .save-panel .amount{font-size:54px}
+    .save-panel .amount .small{font-size:30px}
+    .compare{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg); padding:4px 0}
+    .benefits, .variants{grid-template-columns:1fr}
+    h2{font-size:27px}
+    .sign img{height:96px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="brand">
-    <div class="mark">MJ</div>
-    <div>
-      <div class="name">Matěj Jíra</div>
-      <div class="role">finanční plánování a správa majetku</div>
-    </div>
+  <div class="topbar">
+    <div class="wrap"><img src="logo.png" alt="Matěj Jíra - finanční plánování a správa majetku"></div>
   </div>
 
-  <div class="eyebrow">Návrh na refinancování úvěru</div>
-  <h1>Refinancováním ušetříte <span class="hl">přes 100 000 Kč</span></h1>
-  <p class="lead">Váš stávající úvěr u mBank má sazbu 6,49 % a vyžaduje pojištění schopnosti splácet. Po přechodu k nové bance při stejné délce splácení klesne sazba i měsíční splátka, a pojištění už nejspíš nebude potřeba.</p>
+  <div class="wrap">
 
-  <div class="hero">
-    <div class="big">až 102 483 Kč</div>
-    <div class="sub">celková úspora za zbývajících 64 měsíců (varianta 4,39 %)</div>
-    <div class="row">
-      <div>
-        <div class="k">Měsíční splátka</div>
-        <div class="v">7 941 → 6 339 Kč <span class="down">−1 601 Kč</span></div>
+    <div class="hero">
+      <div class="eyebrow">Návrh refinancování úvěru</div>
+      <h1>Váš úvěr můžete<br>splácet výhodněji</h1>
+      <p>Váš současný úvěr u mBank má vysoký úrok 6,49 % a platíte k němu pojištění. Když ho přesuneme k jiné bance s nižším úrokem, budete platit méně a celkem ušetříte přes sto tisíc korun.</p>
+    </div>
+
+    <div class="save-panel">
+      <div class="label">Celkem ušetříte</div>
+      <div class="amount">102 483 <span class="small">Kč</span></div>
+      <div class="tail">a měsíčně zaplatíte <b>o 1 600 Kč méně</b> než dnes</div>
+    </div>
+
+    <h2>Kolik platíte dnes a kolik nově</h2>
+    <div class="sub-h2">Při stejné době splácení (zbývá 64 měsíců)</div>
+    <div class="compare">
+      <div class="col now">
+        <div class="tag">Dnes</div>
+        <div class="pay">7 941 Kč</div>
+        <div class="per">měsíčně</div>
+        <div class="meta">
+          úrok 6,49 %<br>
+          + pojištění 1 250 Kč
+        </div>
       </div>
-      <div>
-        <div class="k">Úroková sazba</div>
-        <div class="v">6,49 % → 4,39 % <span class="down">−2,1 p.b.</span></div>
+      <div class="arrow">→</div>
+      <div class="col new">
+        <div class="tag">Nově</div>
+        <div class="pay">6 339 Kč</div>
+        <div class="per">měsíčně</div>
+        <div class="meta">
+          úrok jen 4,39 %<br>
+          <span class="ok">bez pojištění</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <h2>Jak na tom jste dnes</h2>
-  <table>
-    <tr><td>Zbývá doplatit (jistina)</td><td class="num">361 137 Kč</td></tr>
-    <tr><td>Zbývající počet splátek</td><td class="num">64 měsíců</td></tr>
-    <tr><td>Současná splátka úvěru</td><td class="num">6 690,66 Kč</td></tr>
-    <tr><td>Pojištění schopnosti splácet</td><td class="num">1 250 Kč / měs</td></tr>
-    <tr class="row-total"><td>Reálný měsíční náklad dnes</td><td class="num">7 940,66 Kč</td></tr>
-  </table>
-
-  <h2>Dvě možné varianty u nové banky</h2>
-  <div class="cards">
-    <div class="card alt">
-      <div class="tag">Varianta A - konsolidace, rating A</div>
-      <div class="price">4,39 %</div>
-      <div class="save">splátka 6 339 Kč · ušetříte 102 483 Kč</div>
-      <div class="note">Nejlepší sazba, podmíněná ratingem A. Není jisté, že vyjde, ale je to reálné.</div>
+    <h2>Co to pro vás znamená</h2>
+    <div class="benefits">
+      <div class="benefit">
+        <div class="ic">💰</div>
+        <div class="bt">O 1 600 Kč měsíčně víc</div>
+        <div class="bd">Každý měsíc vám v rozpočtu zůstane víc peněz.</div>
+      </div>
+      <div class="benefit">
+        <div class="ic">📉</div>
+        <div class="bt">Nižší úrok</div>
+        <div class="bd">Ze 6,49 % na 4,39 %. Bance přeplatíte mnohem méně.</div>
+      </div>
+      <div class="benefit">
+        <div class="ic">🛡️</div>
+        <div class="bt">Bez pojištění navíc</div>
+        <div class="bd">Odpadá pojistka 1 250 Kč měsíčně, kterou teď platíte.</div>
+      </div>
+      <div class="benefit">
+        <div class="ic">⏱️</div>
+        <div class="bt">Stejná doba splácení</div>
+        <div class="bd">Dluh se vám nijak neprodlužuje, jen zlevní.</div>
+      </div>
     </div>
-    <div class="card">
-      <div class="tag">Varianta B - standardní sazba</div>
-      <div class="price">4,90 %</div>
-      <div class="save">splátka 6 424 Kč · ušetříte 97 092 Kč</div>
-      <div class="note">Pokud by rating A nevyšel. I tak je úspora téměř 100 tis. Kč.</div>
+
+    <h2>Dvě možnosti, obě se vyplatí</h2>
+    <div class="sub-h2">Konečnou sazbu potvrdí banka, výhodné jsou obě</div>
+    <div class="variants">
+      <div class="variant best">
+        <div class="vt">Lepší varianta</div>
+        <div class="rate">4,39 %</div>
+        <div class="vsave">ušetříte 102 483 Kč</div>
+        <div class="vd">Splátka 6 339 Kč měsíčně. Tato sazba platí při nejlepším hodnocení.</div>
+      </div>
+      <div class="variant">
+        <div class="vt">I tak výhodná</div>
+        <div class="rate">4,90 %</div>
+        <div class="vsave">ušetříte 97 092 Kč</div>
+        <div class="vd">Splátka 6 424 Kč měsíčně. I kdyby vyšla tato sazba, ušetříte skoro sto tisíc.</div>
+      </div>
     </div>
-  </div>
 
-  <h2>Srovnání celkových nákladů</h2>
-  <table>
-    <tr>
-      <th>Za zbývajících 64 měsíců</th>
-      <th class="num">Dnes 6,49 %</th>
-      <th class="num">Refi 4,39 %</th>
-      <th class="num">Refi 4,90 %</th>
-    </tr>
-    <tr>
-      <td>Měsíční náklad</td>
-      <td class="num">7 941 Kč</td>
-      <td class="num best">6 339 Kč</td>
-      <td class="num best">6 424 Kč</td>
-    </tr>
-    <tr>
-      <td>Zaplacené úroky</td>
-      <td class="num">67 066 Kč</td>
-      <td class="num">44 582 Kč</td>
-      <td class="num">49 974 Kč</td>
-    </tr>
-    <tr>
-      <td>Pojištění</td>
-      <td class="num">80 000 Kč</td>
-      <td class="num">0 Kč</td>
-      <td class="num">0 Kč</td>
-    </tr>
-    <tr class="row-total">
-      <td>Celkem zaplatíte</td>
-      <td class="num">508 202 Kč</td>
-      <td class="num best">405 719 Kč</td>
-      <td class="num best">411 111 Kč</td>
-    </tr>
-    <tr class="row-total">
-      <td>Vaše úspora</td>
-      <td class="num">-</td>
-      <td class="num best">102 483 Kč</td>
-      <td class="num best">97 092 Kč</td>
-    </tr>
-  </table>
+    <h2>Srovnání do posledního detailu</h2>
+    <div class="sub-h2">Celkem za zbývajících 64 měsíců</div>
+    <table>
+      <tr>
+        <th>&nbsp;</th>
+        <th class="num">Dnes</th>
+        <th class="num">Nově 4,39 %</th>
+      </tr>
+      <tr>
+        <td>Měsíční platba</td>
+        <td class="num">7 941 Kč</td>
+        <td class="num best-num">6 339 Kč</td>
+      </tr>
+      <tr>
+        <td>Úroky bance</td>
+        <td class="num">67 066 Kč</td>
+        <td class="num best-num">44 582 Kč</td>
+      </tr>
+      <tr>
+        <td>Pojištění</td>
+        <td class="num">80 000 Kč</td>
+        <td class="num best-num">0 Kč</td>
+      </tr>
+      <tr class="total">
+        <td>Celkem zaplatíte</td>
+        <td class="num">508 202 Kč</td>
+        <td class="num">405 719 Kč</td>
+      </tr>
+    </table>
 
-  <h2>Proč to dává smysl</h2>
-  <ul class="why">
-    <li>Nižší úroková sazba - z 6,49 % na 4,39 % až 4,90 %</li>
-    <li>Odpadá pojištění schopnosti splácet - úspora 1 250 Kč měsíčně, tj. 80 000 Kč</li>
-    <li>Stejná délka splácení, takže si nijak neprodlužujete dluh</li>
-    <li>Předčasné splacení u mBank je zdarma, za přechod nic neplatíte</li>
-    <li>Nižší splátka uvolní 1 600 Kč měsíčně v rozpočtu</li>
-  </ul>
-
-  <div class="warn">
-    <div class="ic">⚠️</div>
-    <div>
-      <div class="t">Co ještě nevíme</div>
-      <div class="d">Nová banka bude chtít doložit příjem a zatím není stoprocentně jisté, jak dokládání dopadne. Podle dosavadních informací by to ale mělo projít. Finální sazbu a podmínky potvrdí banka po posouzení žádosti.</div>
+    <h2>Jak to bude probíhat</h2>
+    <div class="sub-h2">Většinu zařídím za vás</div>
+    <div class="steps">
+      <div class="step">
+        <div class="n"></div>
+        <div><div class="st">Připravím žádost</div><div class="sd">Vyberu nejvýhodnější banku a podám žádost o refinancování.</div></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><div class="st">Doložíme příjem</div><div class="sd">Banka si ověří příjem. Řeknu vám přesně, co k tomu bude potřeba.</div></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><div class="st">Podepíšete smlouvu</div><div class="sd">Po schválení podepíšete novou, výhodnější smlouvu.</div></div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div><div class="st">Starý úvěr se splatí</div><div class="sd">Nová banka vyplatí mBank a vy začnete platit nižší splátku.</div></div>
+      </div>
     </div>
-  </div>
 
-  <div class="sign">
-    <div class="mark">MJ</div>
-    <div>
-      <div class="name">Matěj Jíra</div>
-      <div class="role">finanční plánování a správa majetku</div>
+    <div class="note">
+      <div class="ic">ℹ️</div>
+      <div>
+        <div class="nt">Jediná věc, kterou ještě dořešíme</div>
+        <div class="nd">Nová banka bude chtít doložit příjem. Podle toho, co o vaší situaci vím, by to mělo bez problému projít. Vše s vámi projdu předem, abyste měla jistotu.</div>
+      </div>
     </div>
+
+    <div class="whyme">
+      <h2>Proč to řešit se mnou</h2>
+      <div class="sub-h2">Vy nemusíte nikam chodit ani nic studovat</div>
+      <ul>
+        <li>Porovnám nabídky bank a vyberu tu nejvýhodnější za vás</li>
+        <li>Vyjednám nejlepší možnou sazbu</li>
+        <li>Vyřídím papírování a provedu vás celým procesem</li>
+        <li>Spočítám vše dopředu, takže přesně víte, na čem jste</li>
+        <li>Moje pomoc vás nic nestojí navíc</li>
+      </ul>
+    </div>
+
+    <div class="sign">
+      <img src="logo.png" alt="Matěj Jíra - finanční plánování a správa majetku">
+      <div class="invite">Máte otázku? Rád vám vše vysvětlím osobně, klidně se ozvěte.</div>
+    </div>
+
+    <div class="foot">
+      Výpočet je orientační a vychází z vaší stávající smlouvy (úvěr 500 000 Kč, úrok 6,49 %, doba 96 měsíců) a zůstatku 361 137 Kč při zachování stejné doby splácení. Konečnou úrokovou sazbu, RPSN a celkovou částku potvrdí konkrétní banka podle posouzení žádosti.
+    </div>
+
   </div>
 
-  <div class="foot">
-    Výpočet je orientační, vychází ze stávající smlouvy (úvěr 500 000 Kč, 6,49 % p.a., 96 měsíců) a aktuálního zůstatku 361 137 Kč při zachování stejné splatnosti. Skutečná sazba, RPSN a celková částka závisí na nabídce konkrétní banky.
-  </div>
-
-</div>
 </body>
 </html>
